@@ -46,5 +46,4 @@ function keyPressed() {
   }
   
 resizeCanvas(600, startY + yStep * racerXs.length);
-
 }
