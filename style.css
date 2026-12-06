@@ -14,7 +14,7 @@ h3 {
     color:rgb(10, 68, 79);
     text-shadow: 1px 1px 1px white;
 }
-.container {
+.home-container {
     background-color: rgb(148, 201, 213);
     font-family: 'Libre Baskerville', serif;
     border: 3px solid black;
@@ -30,12 +30,12 @@ h3 {
     border: 2px solid black;
 }
 
-.racing {
+.racing-link {
     padding: 10px 25px;
     border-right: 2px solid black;
 }
 
-.test {
+.test-link {
     padding: 10px 25px;
 }
 
@@ -44,7 +44,10 @@ h3 {
     color: rgb(3, 55, 65);
     font-size: 18px;
 }
-
-ol li {
-    
+.racing-container {
+    background-color: rgb(148, 201, 213);
+    font-family: 'Libre Baskerville', serif;
+    border: 3px solid black;
+    margin: -5px;
 }
+
