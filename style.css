@@ -1,3 +1,29 @@
+h1 {
+    text-align: center;
+    font-size: 40px;
+    text-shadow: 2px 2px 2px white;
+    color: rgb(3, 55, 65);
+}
+h2 {
+    font-size: 23px;
+    text-shadow: 3px 3px 3px rgb(2, 36, 43);
+    color: white;
+}
+h3 {
+    font-size: 18px;
+    color:rgb(10, 68, 79);
+    text-shadow: 1px 1px 1px white;
+}
 .container {
-    background-color: #61c9d0;
+    background-color: rgb(148, 201, 213);
+    font-family: 'Libre Baskerville', serif;
+    border: 3px solid black;
+    margin: -5px;
+}
+.links {
+    display: flex;
+    justify-content: space-evenly;
+    border: 2px solid black;
+    margin: 280px;
+    
 }
