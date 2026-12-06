@@ -20,10 +20,31 @@ h3 {
     border: 3px solid black;
     margin: -5px;
 }
+
 .links {
     display: flex;
-    justify-content: space-evenly;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    margin: 20px auto;
     border: 2px solid black;
-    margin: 280px;
+}
+
+.racing {
+    padding: 10px 25px;
+    border-right: 2px solid black;
+}
+
+.test {
+    padding: 10px 25px;
+}
+
+.links a {
+    text-decoration: none;
+    color: rgb(3, 55, 65);
+    font-size: 18px;
+}
+
+ol li {
     
 }
