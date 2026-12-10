@@ -4,22 +4,26 @@ h1 {
     text-shadow: 2px 2px 2px white;
     color: rgb(3, 55, 65);
 }
+
 h2 {
     font-size: 23px;
     text-shadow: 3px 3px 3px rgb(2, 36, 43);
     color: white;
 }
+
 h3 {
     font-size: 18px;
     color:rgb(10, 68, 79);
     text-shadow: 1px 1px 1px white;
 }
+
 .home-container {
     background-color: rgb(148, 201, 213);
     font-family: 'Libre Baskerville', serif;
     border: 3px solid black;
     margin: -5px;
 }
+
 .links {
     display: flex;
     justify-content: center;
@@ -28,32 +32,44 @@ h3 {
     margin: 20px auto;
     border: 2px solid black;
 }
+
 .racing-link {
     padding: 10px 25px;
     border-right: 2px solid black;
 }
+
 .test-link {
     padding: 10px 25px;
 }
+
 .links a {
     text-decoration: none;
     color: rgb(3, 55, 65);
     font-size: 18px;
 }
+
 .links a:hover {
     text-decoration: none;
     color: rgb(59, 183, 255);
     font-size: 18px;
 }
+
 .racing-container {
     background-color: rgb(148, 201, 213);
     font-family: 'Libre Baskerville', serif;
     border: 3px solid black;
     margin: -5px;
 }
+
 .test-container {
     background-color: rgb(148, 201, 213);
     font-family: 'Libre Baskerville', serif;
     border: 3px solid black;
     margin: -5px;
 }
+
+.img {
+    border: 3px solid black;
+    width: 160px;
+}
+
