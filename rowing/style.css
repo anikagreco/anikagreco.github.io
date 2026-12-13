@@ -28,7 +28,7 @@ h3 {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 150px;
+    width: 320px;
     margin: 20px auto;
     border: 2px solid black;
 }
@@ -76,4 +76,21 @@ img {
 .image-credit {
     font-size: 12px;
     font-style: italic;
+}
+
+.planner-link {
+    padding: 10px 25px;
+    border-left: 2px solid black;
+}
+
+.planner-container {
+    background-color: rgb(148, 201, 213);
+    font-family: 'Libre Baskerville', serif;
+    border: 3px solid black;
+    margin: -5px;
+    padding: 0 25px 25px 25px;
+}
+
+.small {
+    font-size: 15px;
 }
