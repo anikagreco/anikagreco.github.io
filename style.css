@@ -68,7 +68,12 @@ h3 {
     margin: -5px;
 }
 
-.img {
+img {
     border: 3px solid black;
-    width: 160px;
+    width: 400px;
+}
+
+.image-credit {
+    font-size: 12px;
+    font-style: italic;
 }
