@@ -5,13 +5,82 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Race Strategy Planner</title>
     <link rel="stylesheet" href="style.css">
+    <script src="calculations.js" defer></script>
+    <script src="planner.js" defer></script>
 </head>
 <body>
     <main class="planner-container">
         <h1>Race Strategy Planner</h1>
         <p><a href="index.html">Home</a> | <a href="racing.html">Racing &amp; Training</a></p>
         <p>Plan an indoor rowing (erg) race one 500-meter segment at a time. The starting numbers are made-up example values, not anyone's real results. This is a planning calculator: it does not predict fitness or on-water boat speed.</p>
-        <p>The planner itself is still being built. For now, read about the numbers it will use in <a href="racing.html">The Screen of an Ergometer</a>.</p>
+
+        <section>
+            <h2>Instructions</h2>
+            <ol>
+                <li>Choose a race distance, a goal time, and a pacing strategy. The plan updates right away.</li>
+                <li>Look at the projected finish time and the table.</li>
+            </ol>
+            <p>New to splits and stroke rates? Read <a href="racing.html">The Screen of an Ergometer</a> first.</p>
+        </section>
+
+        <section>
+            <h2>Set Up Your Race</h2>
+            <form id="setup-form">
+                <div class="controls">
+                    <div class="field">
+                        <label for="distance">Race distance</label>
+                        <select id="distance">
+                            <option value="2000">2,000 m</option>
+                            <option value="5000">5,000 m</option>
+                            <option value="6000">6,000 m</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="target">Goal time (m:ss)</label>
+                        <input id="target" type="text" value="8:00">
+                    </div>
+                </div>
+                <fieldset class="radio-list">
+                    <legend>Pacing strategy</legend>
+                    <label><input type="radio" name="strategy" value="even" checked> Even split</label>
+                    <label><input type="radio" name="strategy" value="negative"> Negative split (progressively faster)</label>
+                    <label><input type="radio" name="strategy" value="fast-start-finish"> Fast start and finish</label>
+                </fieldset>
+            </form>
+            <p id="setup-error" class="error" role="alert"></p>
+        </section>
+
+        <section>
+            <h2>Your Plan</h2>
+            <div class="cards">
+                <div class="card">
+                    <p class="card-label">Projected finish time</p>
+                    <p class="card-value" id="finish-time"></p>
+                    <p class="card-status" id="status" role="status"></p>
+                </div>
+                <div class="card">
+                    <p class="card-label">Average split</p>
+                    <p class="card-value" id="average-split"></p>
+                </div>
+            </div>
+
+            <div class="scroll-box">
+                <table>
+                    <caption>Race plan, one row per 500 m segment</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Distance</th>
+                            <th scope="col">Split / 500 m</th>
+                            <th scope="col">Rate (SPM)</th>
+                            <th scope="col">Watts</th>
+                        </tr>
+                    </thead>
+                    <tbody id="segment-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="small">Formulas from the <a href="https://www.concept2.com/training/pace-calculator">Concept2 Pace Calculator</a>.</p>
     </main>
 </body>
 </html>
