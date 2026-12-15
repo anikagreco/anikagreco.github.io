@@ -18,7 +18,9 @@
             <h2>Instructions</h2>
             <ol>
                 <li>Choose a race distance, a goal time, and a pacing strategy. The plan updates right away.</li>
-                <li>Look at the projected finish time and the table.</li>
+                <li>Look at the projected finish time.</li>
+                <li>Use the − and + buttons to make one segment faster or slower, or pick a different stroke rate.</li>
+                <li>Select <strong>Reset race plan</strong> to go back to the starting example.</li>
             </ol>
             <p>New to splits and stroke rates? Read <a href="racing.html">The Screen of an Ergometer</a> first.</p>
         </section>
@@ -61,9 +63,12 @@
                 <div class="card">
                     <p class="card-label">Average split</p>
                     <p class="card-value" id="average-split"></p>
+                    <p class="card-status" id="insight"></p>
                 </div>
             </div>
 
+            <p>Adjust the pace and stroke rate for individual segments. Changing the setup above builds a new plan.</p>
+            <p id="message" class="note" role="status"></p>
             <div class="scroll-box">
                 <table>
                     <caption>Race plan, one row per 500 m segment</caption>
@@ -78,6 +83,7 @@
                     <tbody id="segment-rows"></tbody>
                 </table>
             </div>
+            <p><button id="reset-button" class="wide-button" type="button">Reset race plan</button></p>
         </section>
 
         <p class="small">Formulas from the <a href="https://www.concept2.com/training/pace-calculator">Concept2 Pace Calculator</a>.</p>

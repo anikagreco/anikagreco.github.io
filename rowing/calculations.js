@@ -5,6 +5,8 @@ const MIN_RATE = 10;
 const MAX_RATE = 60;
 
 function parseTime(text) {
+
+  const pattern = /^(\d+):([0-5]\d)(\.\d)?$/;
   const match = text.trim().match(pattern);
   if (match === null) {
     return NaN;
@@ -46,6 +48,16 @@ function isValidRate(rateSPM) {
   return Number.isInteger(rateSPM) && rateSPM >= MIN_RATE && rateSPM <= MAX_RATE;
 }
 
+function validateSegment(segment, expectedIndex) {
+  if (segment === null || typeof segment !== "object") {
+    return false;
+  }
+  return segment.index === expectedIndex &&
+    segment.distanceMeters === SEGMENT_METERS &&
+    isValidSplit(segment.splitSeconds) &&
+    isValidRate(segment.rateSPM);
+}
+
 function splitToWatts(splitSeconds) {
   const secondsPerMeter = splitSeconds / 500;
   return 2.8 / Math.pow(secondsPerMeter, 3);
@@ -61,7 +73,8 @@ function segmentDuration(segment) {
 
 function generateSegments(distanceMeters, targetSeconds, strategy, baseRate) {
   const count = distanceMeters / SEGMENT_METERS;
-  const baseSplit = targetSeconds / count; 
+  const baseSplit = targetSeconds / count; // the average split we need
+
   const offsets = [];
   for (let i = 0; i < count; i++) {
     switch (strategy) {
@@ -84,7 +97,6 @@ function generateSegments(distanceMeters, targetSeconds, strategy, baseRate) {
         return null; 
     }
   }
-
   let offsetSum = 0;
   for (let i = 0; i < count; i++) {
     offsetSum = offsetSum + offsets[i];
@@ -106,19 +118,28 @@ function generateSegments(distanceMeters, targetSeconds, strategy, baseRate) {
   }
   return segments;
 }
-
 const planAnalyzer = {
   summarize: function (segments) {
     let totalSeconds = 0;
     let totalMeters = 0;
+    let fastest = segments[0];
     for (let i = 0; i < segments.length; i++) {
       totalSeconds = totalSeconds + segmentDuration(segments[i]);
       totalMeters = totalMeters + segments[i].distanceMeters;
+      if (segments[i].splitSeconds < fastest.splitSeconds) {
+        fastest = segments[i];
+      }
     }
+
+    const tiedSegments = segments.filter(function (segment) {
+      return segment.splitSeconds === fastest.splitSeconds;
+    });
 
     return {
       totalSeconds: totalSeconds,
-      averageSplit: 500 * totalSeconds / totalMeters
+      averageSplit: 500 * totalSeconds / totalMeters,
+      fastest: fastest,
+      tiedCount: tiedSegments.length
     };
   }
 };

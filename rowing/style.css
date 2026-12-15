@@ -78,6 +78,8 @@ img {
     font-style: italic;
 }
 
+/* planner page CSS */
+
 .planner-link {
     padding: 10px 25px;
     border-left: 2px solid black;
@@ -94,6 +96,8 @@ img {
 .small {
     font-size: 15px;
 }
+
+/* controls */
 
 .controls {
     display: flex;
@@ -150,6 +154,8 @@ button:hover {
     color: rgb(130, 0, 0);
 }
 
+/* summary cards */
+
 .cards {
     display: flex;
     flex-wrap: wrap;
@@ -182,6 +188,8 @@ button:hover {
     min-height: 1.5em;
 }
 
+/* strategy choices */
+
 .radio-list {
     display: flex;
     flex-direction: column;
@@ -204,6 +212,8 @@ button:hover {
     width: 18px;
     height: 18px;
 }
+
+/* segment table */
 
 .scroll-box {
     overflow-x: auto;
@@ -235,4 +245,15 @@ td {
     display: inline-block;
     width: 4.5em;
     font-weight: bold;
+}
+.round-button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 20px;
+}
+.wide-button {
+    width: 100%;
+    padding: 10px;
 }
