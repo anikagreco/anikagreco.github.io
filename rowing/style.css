@@ -78,7 +78,7 @@ img {
     font-style: italic;
 }
 
-/* planner page CSS */
+/* below is all planner page styling */
 
 .planner-link {
     padding: 10px 25px;
@@ -187,7 +187,6 @@ button:hover {
     font-weight: bold;
     min-height: 1.5em;
 }
-
 /* strategy choices */
 
 .radio-list {
@@ -212,7 +211,6 @@ button:hover {
     width: 18px;
     height: 18px;
 }
-
 /* segment table */
 
 .scroll-box {
@@ -256,4 +254,25 @@ td {
 .wide-button {
     width: 100%;
     padding: 10px;
+}
+/* chart styling */
+
+figure {
+    margin: 20px 0;
+}
+figcaption {
+    font-size: 15px;
+}
+.chart {
+    background-color: white;
+    border: 2px solid black;
+    width: 100%;
+    min-width: 520px;
+}
+.bar {
+    fill: rgb(3, 55, 65);
+}
+.bar-label {
+    font-size: 12px;
+    font-family: Georgia, serif;
 }

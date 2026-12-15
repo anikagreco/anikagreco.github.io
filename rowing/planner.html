@@ -18,7 +18,7 @@
             <h2>Instructions</h2>
             <ol>
                 <li>Choose a race distance, a goal time, and a pacing strategy. The plan updates right away.</li>
-                <li>Look at the projected finish time.</li>
+                <li>Look at the projected finish time and the chart.</li>
                 <li>Use the − and + buttons to make one segment faster or slower, or pick a different stroke rate.</li>
                 <li>Select <strong>Reset race plan</strong> to go back to the starting example.</li>
             </ol>
@@ -66,6 +66,13 @@
                     <p class="card-status" id="insight"></p>
                 </div>
             </div>
+
+            <figure>
+                <div class="scroll-box">
+                    <svg id="pace-chart" class="chart" viewBox="0 0 600 240" role="img" aria-label="Bar chart of the split for each 500 meter segment. The same values are in the table below."></svg>
+                </div>
+                <figcaption>Distance (m) · <strong>Taller bar = faster pace</strong></figcaption>
+            </figure>
 
             <p>Adjust the pace and stroke rate for individual segments. Changing the setup above builds a new plan.</p>
             <p id="message" class="note" role="status"></p>
