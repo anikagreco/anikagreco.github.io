@@ -11,9 +11,15 @@
 <body>
     <main class="planner-container">
         <h1>Race Strategy Planner</h1>
-        <p><a href="index.html">Home</a> | <a href="racing.html">Racing &amp; Training</a></p>
+        <div class="links">
+            <div class="racing-link">
+                <a href="racing.html">Racing</a>
+            </div>
+            <div class="homelink">
+                <a href="index.html">Home</a> 
+            </div>
+        </div>
         <p>Plan an indoor rowing (erg) race one 500-meter segment at a time. The starting numbers are made-up example values, not anyone's real results. This is a planning calculator: it does not predict fitness or on-water boat speed.</p>
-
         <section>
             <h2>Instructions</h2>
             <ol>
@@ -22,7 +28,6 @@
                 <li>Use the − and + buttons to make one segment faster or slower, or pick a different stroke rate.</li>
                 <li>Select <strong>Reset race plan</strong> to go back to the starting example.</li>
             </ol>
-            <p>New to splits and stroke rates? Read <a href="racing.html">The Screen of an Ergometer</a> first.</p>
         </section>
 
         <section>
@@ -74,7 +79,7 @@
                 <figcaption>Distance (m) · <strong>Taller bar = faster pace</strong></figcaption>
             </figure>
 
-            <p>Adjust the pace and stroke rate for individual segments. Changing the setup above builds a new plan.</p>
+            <p>Change the pace and stroke rate for individual segments. Changing the setup builds a new plan.</p>
             <p id="message" class="note" role="status"></p>
             <div class="scroll-box">
                 <table>
@@ -92,7 +97,6 @@
             </div>
             <p><button id="reset-button" class="wide-button" type="button">Reset race plan</button></p>
         </section>
-
         <p class="small">Formulas from the <a href="https://www.concept2.com/training/pace-calculator">Concept2 Pace Calculator</a>.</p>
     </main>
 </body>

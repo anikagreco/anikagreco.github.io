@@ -28,18 +28,14 @@ h3 {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 320px;
+    width: 160px;
     margin: 20px auto;
     border: 2px solid black;
 }
 
 .racing-link {
-    padding: 10px 25px;
+    padding: 10px 5px;
     border-right: 2px solid black;
-}
-
-.test-link {
-    padding: 10px 25px;
 }
 
 .links a {
@@ -52,6 +48,11 @@ h3 {
     text-decoration: none;
     color: rgb(59, 183, 255);
     font-size: 18px;
+}
+
+.racing-homelink {
+    padding: 10px 25px;
+    border-right: 2px solid black;
 }
 
 .racing-container {
@@ -79,7 +80,6 @@ img {
 }
 
 /* below is all planner page styling */
-
 .planner-link {
     padding: 10px 25px;
     border-left: 2px solid black;
