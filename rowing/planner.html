@@ -11,21 +11,18 @@
 <body>
     <main class="planner-container">
         <h1>Race Strategy Planner</h1>
-        <div class="links">
-            <div class="racing-link">
-                <a href="racing.html">Racing</a>
-            </div>
-            <div class="homelink">
-                <a href="index.html">Home</a> 
-            </div>
-        </div>
-        <p>Plan an indoor rowing (erg) race one 500-meter segment at a time. The starting numbers are made-up example values, not anyone's real results. This is a planning calculator: it does not predict fitness or on-water boat speed.</p>
+        <nav class="links">
+            <a href="index.html">Home</a>
+            <a href="racing.html">Racing</a>
+            <a href="planner.html" class="current">Planner</a>
+        </nav>
+        <p>Plan an indoor rowing (erg) race one 500-meter segment at a time. The starting numbers are made-up example values.
         <section>
             <h2>Instructions</h2>
             <ol>
                 <li>Choose a race distance, a goal time, and a pacing strategy. The plan updates right away.</li>
                 <li>Look at the projected finish time and the chart.</li>
-                <li>Use the − and + buttons to make one segment faster or slower, or pick a different stroke rate.</li>
+                <li>Use the − and + buttons to make one segment faster or slower.</li>
                 <li>Select <strong>Reset race plan</strong> to go back to the starting example.</li>
             </ol>
         </section>
@@ -46,13 +43,15 @@
                         <label for="target">Goal time (m:ss)</label>
                         <input id="target" type="text" value="8:00">
                     </div>
+                    <div class="field">
+                        <label for="strategy">Pacing strategy</label>
+                        <select id="strategy">
+                            <option value="even">Even split</option>
+                            <option value="negative">Negative split (progressively faster)</option>
+                            <option value="fast-start-finish">Fast start and finish</option>
+                        </select>
+                    </div>
                 </div>
-                <fieldset class="radio-list">
-                    <legend>Pacing strategy</legend>
-                    <label><input type="radio" name="strategy" value="even" checked> Even split</label>
-                    <label><input type="radio" name="strategy" value="negative"> Negative split (progressively faster)</label>
-                    <label><input type="radio" name="strategy" value="fast-start-finish"> Fast start and finish</label>
-                </fieldset>
             </form>
             <p id="setup-error" class="error" role="alert"></p>
         </section>
@@ -79,7 +78,7 @@
                 <figcaption>Distance (m) · <strong>Taller bar = faster pace</strong></figcaption>
             </figure>
 
-            <p>Change the pace and stroke rate for individual segments. Changing the setup builds a new plan.</p>
+            <p>Change the pace for individual segments. Changing the setup builds a new plan.</p>
             <p id="message" class="note" role="status"></p>
             <div class="scroll-box">
                 <table>
@@ -88,7 +87,6 @@
                         <tr>
                             <th scope="col">Distance</th>
                             <th scope="col">Split / 500 m</th>
-                            <th scope="col">Rate (SPM)</th>
                             <th scope="col">Watts</th>
                         </tr>
                     </thead>

@@ -7,8 +7,8 @@ h1 {
 
 h2 {
     font-size: 23px;
-    text-shadow: 3px 3px 3px rgb(2, 36, 43);
-    color: white;
+    text-shadow: 1px 1px 1px white;
+    color: rgb(3, 55, 65);
 }
 
 h3 {
@@ -22,37 +22,31 @@ h3 {
     font-family: 'Libre Baskerville', serif;
     border: 3px solid black;
     margin: -5px;
+    padding: 0 25px 25px 25px;
 }
 
 .links {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 160px;
+    width: 360px;
+    max-width: 100%;
+    box-sizing: border-box;
     margin: 20px auto;
     border: 2px solid black;
 }
 
-.racing-link {
-    padding: 10px 5px;
-    border-right: 2px solid black;
-}
-
 .links a {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
     text-decoration: none;
     color: rgb(3, 55, 65);
     font-size: 18px;
 }
 
-.links a:hover {
-    text-decoration: none;
-    color: rgb(59, 183, 255);
-    font-size: 18px;
-}
-
-.racing-homelink {
-    padding: 10px 25px;
-    border-right: 2px solid black;
+/* the link under the mouse, and the page you are on now */
+.links a:hover, .links .current {
+    background-color: rgb(3, 55, 65);
+    color: white;
 }
 
 .racing-container {
@@ -60,18 +54,23 @@ h3 {
     font-family: 'Libre Baskerville', serif;
     border: 3px solid black;
     margin: -5px;
+    padding: 0 25px 25px 25px;
 }
 
-.test-container {
-    background-color: rgb(148, 201, 213);
-    font-family: 'Libre Baskerville', serif;
-    border: 3px solid black;
-    margin: -5px;
+/* photos next to each other, with the same height */
+.photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
 }
 
 img {
     border: 3px solid black;
-    width: 400px;
+    height: 220px;
+    max-width: 100%;
+    box-sizing: border-box;
+    object-fit: contain;
 }
 
 .image-credit {
@@ -79,12 +78,19 @@ img {
     font-style: italic;
 }
 
-/* below is all planner page styling */
-.planner-link {
-    padding: 10px 25px;
-    border-left: 2px solid black;
+/* two columns, or one on a narrow screen */
+.columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 50px;
 }
 
+.columns > * {
+    flex: 1 1 40%;
+    min-width: 280px;
+}
+
+/* below is all planner page styling */
 .planner-container {
     background-color: rgb(148, 201, 213);
     font-family: 'Libre Baskerville', serif;
@@ -268,6 +274,7 @@ figcaption {
     border: 2px solid black;
     width: 100%;
     min-width: 520px;
+    box-sizing: border-box; /* counts the border as part of the width */
 }
 .bar {
     fill: rgb(3, 55, 65);

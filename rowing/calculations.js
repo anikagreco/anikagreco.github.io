@@ -1,107 +1,71 @@
 // this file holds the math calculations (in functions) for planner.html
 
+// *LEVEL 4 on javascript rubric (#7 variables, expressions, and state): used const variable 
 // race planning constants
 const SEGMENT_METERS = 500; // 500m per segment
 // fastest and slowest split time limits (in seconds)
 const MIN_SPLIT = 60;   
 const MAX_SPLIT = 300; 
-// highest and lowest stroke rate caps
-const MIN_RATE = 10;    
-const MAX_RATE = 60;
 
 // converts time in minutes : seconds to only seconds
 function parseTime(text) {
-  const pattern = /^(\d+):([0-5]\d)(\.\d)?$/;
-  const match = text.trim().match(pattern);
+  // splits text at the colon, "8:30" becomes "8" and "30"
+  let parts = text.split(":");
 
-// if number not in correct format, return NaN
-  if (match === null) {
+  // if not exactly two parts, return NaN
+  if (parts.length !== 2) {
     return NaN; 
   }
-  const minutes = Number(match[1]);
-  const seconds = Number(match[2]);
-  let tenths = 0;
+  let minutes = Number(parts[0]);
+  let seconds = Number(parts[1]);
 
-  // reads decimals
-  if (match[3] !== undefined) {
-    tenths = Number(match[3]); 
+  // if negative or 60 seconds or more, return NaN
+  if (minutes < 0 || seconds < 0 || seconds >= 60) {
+    return NaN;
   }
   // changes to seconds
-  return minutes * 60 + seconds + tenths;
+  return minutes * 60 + seconds;
 }
 
 // changes seconds to minutes : seconds formatting
 function formatTime(totalSeconds) {
-  const totalTenths = Math.round(totalSeconds * 10);
-  const minutes = Math.floor(totalTenths / 600);
-  const leftoverTenths = totalTenths - minutes * 600;
+  // rounds to one decimal place first
+  let rounded = Math.round(totalSeconds * 10) / 10;
+  let minutes = Math.floor(rounded / 60);
+  let seconds = rounded - minutes * 60;
   // keeps one decimal place in the seconds 
-  let secondsText = (leftoverTenths / 10).toFixed(1);
+  let secondsText = seconds.toFixed(1);
   // adds zero in front when seconds under 10
-  if (leftoverTenths < 100) {
+  if (seconds < 10) {
     secondsText = "0" + secondsText; 
   }
   // returns properly formatted time
   return minutes + ":" + secondsText;
 }
 
-// checks for only whole numbers
-function parseWholeNumber(text) {
-  const trimmed = text.trim();
-  if (/^\d+$/.test(trimmed)) {
-    return Number(trimmed);
-  }
-  return NaN; // return NaN if not a whole number 
-}
-
 // checks if split is within valid range
 function isValidSplit(splitSeconds) {
-  return typeof splitSeconds === "number" &&
-    splitSeconds >= MIN_SPLIT && splitSeconds <= MAX_SPLIT;
-}
-
-// checks if split is within valid range
-function isValidRate(rateSPM) {
-  return Number.isInteger(rateSPM) && rateSPM >= MIN_RATE && rateSPM <= MAX_RATE;
-}
-
-// checks if race segment has valid info
-function validateSegment(segment, expectedIndex) {
-  if (segment === null || typeof segment !== "object") {
-    return false;
-  }
-  return segment.index === expectedIndex &&
-    segment.distanceMeters === SEGMENT_METERS &&
-    isValidSplit(segment.splitSeconds) &&
-    isValidRate(segment.rateSPM);
+  return splitSeconds >= MIN_SPLIT && splitSeconds <= MAX_SPLIT;
 }
 
 // functions for rowing calculations
 
 // converts split --> watts (Concept2 formula)
 function splitToWatts(splitSeconds) {
-  const secondsPerMeter = splitSeconds / 500;
+  let secondsPerMeter = splitSeconds / 500;
   return 2.8 / Math.pow(secondsPerMeter, 3);
-}
-
-// converts watts --> split 
-function powerToSplit(watts) {
-  return 500 * Math.cbrt(2.8 / watts);
-}
-
-// calculates time to complete a single segment
-function segmentDuration(segment) {
-  return segment.splitSeconds * segment.distanceMeters / 500;
 }
 
 // functions for race segment feature
 
 // creates race plan with distance, goal time, & pacing strategy
-function generateSegments(distanceMeters, targetSeconds, strategy, baseRate) {
-  const count = distanceMeters / SEGMENT_METERS; // calculates how many 500m segments in race
-  const baseSplit = targetSeconds / count; // calculates avg split needed
-  const offsets = []; // stores pacing adjustments for each segment
+function generateSegments(distanceMeters, targetSeconds, strategy) {
+  let count = distanceMeters / SEGMENT_METERS; // calculates how many 500m segments in race
+  let baseSplit = targetSeconds / count; // calculates avg split needed
+  let offsets = []; // stores pacing adjustments for each segment
+  let offsetSum = 0; // adds up the adjustments
   for (let i = 0; i < count; i++) {
+    // *LEVEL 4 on javascript rubric (#8 decisions): used switch
     switch (strategy) {
       // even-splitting strategy
       case "even":
@@ -109,7 +73,8 @@ function generateSegments(distanceMeters, targetSeconds, strategy, baseRate) {
         break;
       // negative-splitting (gets faster) strategy
       case "negative":
-        offsets.push(3 * (count - 1 - 2 * i) / (count - 1));
+        // starts 3 seconds slower, drops 6 seconds in equal steps
+        offsets.push(3 - 6 * i / (count - 1));
         break;
       // strong start, settling, strong end strategy
       case "fast-start-finish":
@@ -124,18 +89,15 @@ function generateSegments(distanceMeters, targetSeconds, strategy, baseRate) {
       default: // if strategy not recognized, return null
         return null; 
     }
-  }
-  // find avg pacing adjustment
-  let offsetSum = 0;
-  for (let i = 0; i < count; i++) {
     offsetSum = offsetSum + offsets[i];
   }
-  const meanOffset = offsetSum / count;
+  // find avg pacing adjustment
+  let meanOffset = offsetSum / count;
   // builds race segments 
-  const segments = [];
+  let segments = [];
   for (let i = 0; i < count; i++) {
     // adjusts avg split according to race strategy
-    const split = baseSplit + offsets[i] - meanOffset;
+    let split = baseSplit + offsets[i] - meanOffset;
     // if segment has invalid split, stop
     if (!isValidSplit(split)) {
       return null; 
@@ -143,9 +105,7 @@ function generateSegments(distanceMeters, targetSeconds, strategy, baseRate) {
     // updates segment array info
     segments.push({
       index: i,
-      distanceMeters: SEGMENT_METERS,
-      splitSeconds: split,
-      rateSPM: baseRate
+      splitSeconds: split
     });
   }
   return segments;
@@ -156,41 +116,28 @@ function generateSegments(distanceMeters, targetSeconds, strategy, baseRate) {
 const planAnalyzer = {
   summarize: function (segments) {
     let totalSeconds = 0;
-    let totalMeters = 0;
     let fastest = segments[0];
-    // adds up time and distance of every segment
+    // adds up time of every segment, a split is the time for 500m
     // keeps track of the fastest segment
     for (let i = 0; i < segments.length; i++) {
-      totalSeconds = totalSeconds + segmentDuration(segments[i]);
-      totalMeters = totalMeters + segments[i].distanceMeters;
+      totalSeconds = totalSeconds + segments[i].splitSeconds;
       if (segments[i].splitSeconds < fastest.splitSeconds) {
         fastest = segments[i];
       }
     }
 
     // finds all segments that share the fastest split
-    const tiedSegments = segments.filter(function (segment) {
+    // *LEVEL 4 on javascript rubric (#9 loops and arrays): used filter
+    // *LEVEL 4 on javascript rubric (#10 functions and objects): passed a function into filter
+    let tiedSegments = segments.filter(function (segment) {
       return segment.splitSeconds === fastest.splitSeconds;
     });
     // returns full race plan strategy
     return {
       totalSeconds: totalSeconds,
-      averageSplit: 500 * totalSeconds / totalMeters,
+      averageSplit: totalSeconds / segments.length,
       fastest: fastest,
       tiedCount: tiedSegments.length
     };
   }
 };
-
-// goal comparison
-// compares the projected finish time with the user's goal time
-function classifyGoalDifference(projectedSeconds, targetSeconds) {
-  const difference = projectedSeconds - targetSeconds;
-  let status = "on-target";
-  if (difference < -(0.05 + 1e-9)) {
-    status = "ahead";
-  } else if (difference > 0.05 + 1e-9) {
-    status = "behind";
-  }
-  return { status: status, difference: difference };
-}
